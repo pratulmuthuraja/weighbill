@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from backend.billing import getRate
+from billing import getRate
 
 app = FastAPI()
 
