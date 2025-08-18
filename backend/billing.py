@@ -1,31 +1,24 @@
-vehicleEmptyRate = {
-    "lorry_30t": 60, 
-    "lorry_40t": 60, 
-    "lorry_50t": 60, 
-    "lorry_60t": 70, 
-    "eicher_5t": 60, 
-    "ace": 40, 
-    "van_15t": 60, 
-    "tricycle": 30,
-    "trailer": 100
-}
+import sqlite3
+from contextmanager import contextmanager
 
-vehicleLoadRate = {
-    "lorry_30t": 100, 
-    "lorry_40t": 120, 
-    "lorry_50t": 130, 
-    "lorry_60t": 140, 
-    "eicher_5t": 80, 
-    "ace": 60, 
-    "van_15t": 100, 
-    "tricycle": 50,
-    "trailer": 250
-}
+@contextmanager
+def getDB():
+    dbConnection = sqlite3.connect("truckScale.db")
+    try:
+        yield dbConnection
+    finally:
+        dbConnection.close()
 
 def getRate (vehicle: str, load: bool) -> int:
-    print (load)
-    if load:
-        return vehicleLoadRate[vehicle]
-    else:
-        return vehicleEmptyRate[vehicle]
+    with getDB as dbConnection:
+        dbCursor = dbConnection.cursor()
+        cursor.execute("SELECT emptyRate, loadRate FROM vehicleRates WHERE vehicleType = ?", (vehicle,))
+        result = dbCursor.fetchone()
 
+    if not result:
+        raise ValueError(f"vehicle Type '{vehicle}' not found")
+
+    emptyRate, loadRate = result
+    if load:
+        return loadRate
+    return emptyRate

@@ -15,5 +15,9 @@ def getPrice (vehicle, load):
     return {"Price": price}
 
 # TODO: Connect to Database
+
+
 # TODO: POST method to generate and store the bill
+
+
 # TODO: Connect Backend and Front-Enid
